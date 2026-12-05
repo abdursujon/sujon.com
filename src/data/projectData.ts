@@ -74,17 +74,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'project-six',
-    imageUrl: '/projects/project6.png',
-    title: 'Problem Solving Patterns',
-    period: 'Aug 2026 - Present',
-    tools: ["Python","LeetCode"],
-    description: 'A growing collection of the problem-solving patterns behind most coding interview questions, written in Python. Each pattern comes with an explanation of when to use it, its pros and cons and the problems it typically solves, alongside a working implementation and solved LeetCode problems. The aim is to recognise which approach a question needs just by reading it and improve problem solving skill.',
-    links: [
-      { label: 'Github', href: 'https://github.com/abdursujon/problem-solving-patterns.git', IconComponent: GithubLogoIcon },
-    ],
-  },
-  {
     slug: 'project-seven',
     imageUrl: '/projects/project7.png',
     title: 'Template for This Website',
