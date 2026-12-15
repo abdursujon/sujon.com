@@ -3,13 +3,16 @@ export interface SectionLink {
   href: string
 }
 
-export const sectionLinks: SectionLink[] = [
+export const headerLinks: SectionLink[] = [
   { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Github', href: 'https://github.com/abdursujon' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+]
+
+export const menuLinks: SectionLink[] = [
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Github', href: 'https://github.com/abdursujon' },
   { label: 'Interests', href: '#interests' },
 ]

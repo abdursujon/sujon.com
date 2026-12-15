@@ -1,4 +1,4 @@
-import { sectionLinks } from './sectionLinks'
+import { headerLinks, menuLinks } from './sectionLinks'
 
 export interface FooterLink {
   label: string
@@ -14,12 +14,12 @@ export interface FooterLinkGroup {
 export const footerLinkGroups: FooterLinkGroup[] = [
   {
     heading: 'Quick Navigation',
-    links: sectionLinks,
+    links: [...headerLinks, ...menuLinks],
   },
   {
     heading: 'Resources',
     links: [
-      { label: 'Download CV', href: '/abdur_rahim_sujon_cv.pdf', isExternal: true },
+      { label: 'Download CV', href: '/Abdur_Rahim_Sujon_CV.pdf', isExternal: true },
       { label: 'Source Code', href: 'https://github.com/abdursujon/sujon.com', isExternal: false },
       { label: 'Values', href: '#values' },
       { label: 'Contact', href: '#contact' },

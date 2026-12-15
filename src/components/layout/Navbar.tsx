@@ -1,17 +1,14 @@
 
 import '../../style/nav.css'
 import {
-  HouseLineIcon,
   MoonStarsIcon,
   SunDimIcon,
   ListIcon,
   XIcon,
-  FileTextIcon, 
-  CodeIcon
 } from '@phosphor-icons/react'
 import { useTheme } from '../../hooks/useTheme'
 import { useRef, useState, useEffect, useCallback } from 'react'
-import { sectionLinks } from '../../data/sectionLinks'
+import { headerLinks, menuLinks } from '../../data/sectionLinks'
 
 
 const WATER_DROP_EASING_FACTOR = 0.07
@@ -73,6 +70,20 @@ export function Navbar() {
   }, [])
 
   useEffect(() => {
+    const navElement = navElementRef.current
+    if (!navElement) return
+
+    function publishNavWidthToRootCssVariable() {
+      document.documentElement.style.setProperty('--nav-width', `${navElement!.offsetWidth}px`)
+    }
+
+    publishNavWidthToRootCssVariable()
+    const navResizeObserver = new ResizeObserver(publishNavWidthToRootCssVariable)
+    navResizeObserver.observe(navElement)
+    return () => navResizeObserver.disconnect()
+  }, [])
+
+  useEffect(() => {
     if (!isSectionMenuOpen) return
 
     function closeSectionMenuOnOutsidePointerDown(event: PointerEvent) {
@@ -116,7 +127,7 @@ export function Navbar() {
   return (
     <nav
       ref={navElementRef}
-      className="nav fixed top-5 left-1/2 z-100 flex w-fit items-center gap-3 px-4 py-2.5 md:gap-5 md:px-5"
+      className="nav fixed top-5 left-1/2 z-100 flex w-[calc(100%-3rem)] items-center justify-end md:w-fit gap-3 px-4 py-2.5 md:gap-5 md:px-5"
       onMouseMove={updateWaterDropTargetFromPointer}
       onMouseLeave={resetWaterDropTargetToCentre}
     >
@@ -124,10 +135,29 @@ export function Navbar() {
         <div ref={waterDropElementRef} className="nav-water-drop" />
       </div>
 
-      <a href="#hero" className="nav-item" data-label="Home"><HouseLineIcon size={20} /></a>
-      <a href="/abdur_rahim_sujon_cv.pdf" className="nav-item" data-label="CV"><FileTextIcon size={20} /></a>
-      <a href="#projects" className="nav-item" data-label="Projects"><CodeIcon size={20} /></a>
-      <div className="nav-divider" />
+      <ul className="hidden items-center gap-6 md:flex">
+        {headerLinks.map(({ label, href }, headerLinkIndex) => (
+          <li key={href}>
+            <a href={href} className="nav-text-link">
+              <span className="nav-text-link-number">
+                {String(headerLinkIndex + 1).padStart(2, '0')}.
+              </span>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href="/Abdur_Rahim_Sujon_CV.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="nav-resume-button"
+      >
+        Resume
+      </a>
+
+      <div className="nav-divider hidden md:block" />
 
       <button onClick={toggleTheme} className="nav-item" aria-label="Toggle theme">
         {theme === 'dark' ? <SunDimIcon size={20} /> : <MoonStarsIcon size={20} />}
@@ -149,7 +179,19 @@ export function Navbar() {
           role="menu"
           className="absolute top-full right-0 z-20 mt-3 flex w-56 flex-col rounded-3xl border border-white/50 bg-white p-2 shadow-[0_26px_90px_-50px_rgb(25_35_38/0.42)] backdrop-blur-xl dark:border-white/10 dark:bg-[#152b2b]"
         >
-          {sectionLinks.map(({ label, href }) => (
+          {headerLinks.map(({ label, href }) => (
+            <li key={href} role="none" className="md:hidden">
+              <a
+                role="menuitem"
+                href={href}
+                onClick={() => setIsSectionMenuOpen(false)}
+                className="block rounded-2xl px-4 py-2.5 text-sm text-ink transition-colors hover:bg-ink/5 hover:text-accent"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+          {menuLinks.map(({ label, href }) => (
             <li key={href} role="none">
               <a
                 role="menuitem"

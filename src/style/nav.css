@@ -7,6 +7,7 @@
   --item-color: #1a1a1a;
   --item-hover-bg: rgba(0, 0, 0, 0.06);
   --divider-color: rgba(0, 0, 0, 0.12);
+  --nav-accent: #0f766e;
 
   border-radius: 2rem;
   background-color: var(--nav-glass);
@@ -111,9 +112,45 @@
   --item-color: #f5f5f5;
   --item-hover-bg: rgba(255, 255, 255, 0.08);
   --divider-color: rgba(255, 255, 255, 0.15);
+  --nav-accent: #64ffda;
 }
 
 .dark .nav-item::after {
   background: rgba(165, 243, 252, 0.95);
   color: #111827;
+}
+.nav-text-link {
+  position: relative;
+  z-index: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5pt;
+  color: var(--item-color);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.nav-text-link:hover {
+  color: var(--nav-accent);
+}
+
+.nav-text-link-number {
+  margin-right: 4px;
+  color: var(--nav-accent);
+}
+
+.nav-resume-button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 14px;
+  border: 1px solid var(--nav-accent);
+  border-radius: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5pt;
+  color: var(--nav-accent);
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+
+.nav-resume-button:hover {
+  background-color: color-mix(in oklab, var(--nav-accent) 12%, transparent);
 }
