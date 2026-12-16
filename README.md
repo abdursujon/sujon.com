@@ -1,4 +1,4 @@
-# Sujon.com (My Personal Portfolio)
+# Sujons.com (My Personal Portfolio)
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -39,8 +39,8 @@ two-year contribution calendar.
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/abdursujon/sujon.com.git
-cd sujon.com
+git clone https://github.com/abdursujon/sujons.com.git
+cd sujons.com
 npm install
 ```
 

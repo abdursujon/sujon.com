@@ -4,8 +4,8 @@ import { socialLinks } from '../../data/socialLinks'
 import { footerLinkGroups } from '../../data/footerLinks'
 
 const LAST_UPDATED_LABEL = 'Sept-2026'
-const SOURCE_REPOSITORY_LABEL = 'abdursujon/sujon.com'
-const SOURCE_REPOSITORY_URL = 'https://github.com/abdursujon/sujon.com'
+const SOURCE_REPOSITORY_LABEL = 'abdursujon/sujons.com'
+const SOURCE_REPOSITORY_URL = 'https://github.com/abdursujon/sujons.com'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()

@@ -88,7 +88,7 @@ export const legalDocuments: LegalDocument[] = [
       {
         heading: 'Source code',
         paragraphs: [
-          'The source code for this site is published at github.com/abdursujon/sujon.com under the MIT licence. You are free to read, reuse and adapt the code on the terms of that licence, which is included in the repository.',
+          'The source code for this site is published at github.com/abdursujon/sujons.com under the MIT licence. You are free to read, reuse and adapt the code on the terms of that licence, which is included in the repository.',
           'The MIT licence covers the code only. It grants no rights over the content described in the next clause.',
         ],
       },

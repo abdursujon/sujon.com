@@ -81,7 +81,7 @@ export const projects: Project[] = [
     tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Netlify", "GitHub GraphQL API", "Phosphor Icons", "oxlint"],
     description: 'The template behind this portfolio, built from scratch with React 19, TypeScript and Tailwind CSS. Every section reads from a typed data file, so adding a project, job or artwork means editing one array rather than the markup. A Netlify Function queries the GitHub GraphQL API to render a live two-year contribution calendar, and the site supports light and dark mode with a system-preference fallback. It also includes drawing and digital-art galleries, terms and privacy dialogs, a reusable UI component kit and a mobile-first responsive layout, deployed on Netlify with continuous deployment.',
     links: [
-      { label: 'GET TEMPLATE', href: 'https://github.com/abdursujon/sujon.com.git', IconComponent: GithubLogoIcon },
+      { label: 'GET TEMPLATE', href: 'https://github.com/abdursujon/sujons.com.git', IconComponent: GithubLogoIcon },
       { label: 'Launch', href: 'https://sujons.com' },
     ],
   },
