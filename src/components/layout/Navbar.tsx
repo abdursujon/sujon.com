@@ -1,6 +1,7 @@
 
 import '../../style/nav.css'
 import {
+  HouseLineIcon,
   MoonStarsIcon,
   SunDimIcon,
   ListIcon,
@@ -124,6 +125,14 @@ export function Navbar() {
     }
   }, [])
 
+  function scrollToPageTopAndClearUrlHash(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    window.history.pushState(null, '', '/')
+    window.scrollTo({ top: 0 })
+    setIsSectionMenuOpen(false)
+  }
+
   return (
     <nav
       ref={navElementRef}
@@ -152,7 +161,7 @@ export function Navbar() {
         href="/Abdur_Rahim_Sujon_CV.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        className="nav-resume-button"
+        className="nav-resume-button mr-auto md:mr-0"
       >
         Resume
       </a>
@@ -162,6 +171,8 @@ export function Navbar() {
       <button onClick={toggleTheme} className="nav-item" aria-label="Toggle theme">
         {theme === 'dark' ? <SunDimIcon size={20} /> : <MoonStarsIcon size={20} />}
       </button>
+
+      <a href="/" onClick={scrollToPageTopAndClearUrlHash} className="nav-item" data-label="Home" aria-label="Home"><HouseLineIcon size={20} /></a>
 
       <button
         type="button"
